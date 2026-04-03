@@ -109,4 +109,105 @@ load();
 </html>
 <div class="ads">
 यहाँ Ad लगेगा
+</div><!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shankar Digital Hub</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f4f6f9;}
+.header{background:#1565c0;color:white;text-align:center;padding:12px;font-size:20px;font-weight:bold;}
+.container{display:flex;}
+.column{width:50%;padding:5px;}
+.box{background:white;border:1px solid #ddd;margin-bottom:10px;border-radius:5px;}
+.title{background:#1976d2;color:white;padding:7px;font-size:14px;font-weight:bold;}
+.item{display:flex;align-items:center;padding:8px;border-bottom:1px solid #eee;}
+.item img{width:18px;margin-right:8px;}
+.item a{text-decoration:none;color:#333;font-size:13px;}
+.item:hover{background:#e3f2fd;}
+.whatsapp{position:fixed;bottom:10px;right:10px;background:#25d366;color:white;padding:12px;border-radius:25px;text-decoration:none;}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">🔥 Shankar Digital Hub 🔥</div>
+
+<div class="container">
+<div class="column" id="left"></div>
+<div class="column" id="right"></div>
 </div>
+
+<a class="whatsapp" href="https://wa.me/917467002020">WhatsApp</a>
+
+<script>
+
+const data = [
+{cat:"सरकारी योजनाएँ",name:"PM Kisan",link:"https://pmkisan.gov.in"},
+{cat:"सरकारी योजनाएँ",name:"PM Awas",link:"https://pmaymis.gov.in"},
+{cat:"सरकारी योजनाएँ",name:"E Shram",link:"https://eshram.gov.in"},
+{cat:"सरकारी योजनाएँ",name:"Scholarship",link:"https://scholarships.gov.in"},
+{cat:"सरकारी योजनाएँ",name:"Ration Card",link:"https://nfsa.gov.in"},
+{cat:"सरकारी योजनाएँ",name:"Ayushman Card",link:"https://pmjay.gov.in"},
+
+{cat:"दस्तावेज",name:"Aadhaar",link:"https://uidai.gov.in"},
+{cat:"दस्तावेज",name:"PAN Card",link:"https://incometax.gov.in"},
+{cat:"दस्तावेज",name:"Passport",link:"https://passportindia.gov.in"},
+{cat:"दस्तावेज",name:"Driving License",link:"https://parivahan.gov.in"},
+
+{cat:"बिजली बिल",name:"UPPCL",link:"https://uppcl.org"},
+{cat:"बिजली बिल",name:"BSES Delhi",link:"https://www.bsesdelhi.com"},
+{cat:"बिजली बिल",name:"MSEB",link:"https://www.mahadiscom.in"},
+
+{cat:"मोबाइल सेवा",name:"SIM Check",link:"https://tafcop.dgtelecom.gov.in"},
+{cat:"मोबाइल सेवा",name:"Mobile Block",link:"https://ceir.gov.in"},
+
+{cat:"रोजगार",name:"Job Portal",link:"https://ncs.gov.in"},
+{cat:"रोजगार",name:"Apprenticeship",link:"https://apprenticeshipindia.gov.in"},
+
+{cat:"PDF Tools",name:"Merge PDF",link:"https://ilovepdf.com/merge_pdf"},
+{cat:"PDF Tools",name:"Compress PDF",link:"https://ilovepdf.com/compress_pdf"},
+{cat:"PDF Tools",name:"Edit PDF",link:"https://ilovepdf.com/edit-pdf"},
+
+{cat:"Photo Tools",name:"Remove BG",link:"https://remove.bg"},
+{cat:"Photo Tools",name:"Photo Editor",link:"https://pixlr.com"},
+];
+
+// AUTO DUPLICATE TO 100+
+while(data.length < 100){
+  data.push(...data.slice(0,10));
+}
+
+// GROUP
+let groups = {};
+data.forEach(s=>{
+  if(!groups[s.cat]) groups[s.cat]=[];
+  groups[s.cat].push(s);
+});
+
+// RENDER
+let left="", right="", i=0;
+
+for(let cat in groups){
+  let html = `<div class="box"><div class="title">${cat}</div>`;
+  groups[cat].forEach(s=>{
+    html+=`<div class="item">
+    <img src="https://img.icons8.com/color/48/checked.png">
+    <a href="${s.link}" target="_blank">${s.name}</a></div>`;
+  });
+  html+=`</div>`;
+
+  if(i%2==0) left+=html;
+  else right+=html;
+  i++;
+}
+
+document.getElementById("left").innerHTML=left;
+document.getElementById("right").innerHTML=right;
+
+</script>
+
+</body>
+</html>
